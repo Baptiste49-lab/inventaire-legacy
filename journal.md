@@ -34,3 +34,21 @@ ont changé de hash, sur toutes les branches. Le commit racine `91a49ec` est inc
 **13:49** — Fin du J1. `main` contient `AUDIT.md`, `README.md`, `CONTRIBUTING.md`, `LICENSE`, `.gitignore`, `.env.example`.
 `target/`, `src/Panier.java.bak` et `notes.txt` sont encore suivis : chantiers du J2, à traiter par issue et Pull Request.
 `javac src/*.java` compile, `git log --all -- .env` ne renvoie rien. En attente de validation avant de publier.
+
+## J2 — Organiser
+
+**14:05** — Étape 15, essai sur une copie jetable (`git clone --no-local inventaire-legacy essai`, jamais poussée) :
+
+```
+git log --all --oneline -- target            # avant : ba69647 fix 2
+git filter-repo --invert-paths --path target --path src/Panier.java.bak --force
+git log --all --oneline -- target            # après : rien
+```
+
+Le commit `fix 2` disparaît (il ne contenait que ces fichiers) et tous les commits suivants changent de hash ;
+`filter-repo` retire aussi le remote `origin` de la copie, pour qu'on ne la pousse pas par erreur.
+Cette réécriture aurait été **sans danger au J1**, en même temps que la purge de `.env` et avant le `git push --all` de 14:00 :
+personne n'avait encore récupéré le dépôt. Depuis, le binôme a cloné : réécrire casserait nos clones et nos branches.
+
+**15:36** — (Malo) Clone du dépôt publié. `target/` et `src/Panier.java.bak` retirés du suivi par `git rm --cached`,
+sans réécrire l'historique (issue #1).
