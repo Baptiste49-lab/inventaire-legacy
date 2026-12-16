@@ -1,4 +1,7 @@
 public class Panier {
+    // Taux normal de TVA, appliqué à tous les produits de l'inventaire.
+    private static final double TAUX_TVA = 0.20;
+
     private double total;
 
     public void ajouter(double prixHt) {
@@ -6,7 +9,7 @@ public class Panier {
     }
 
     public double totalTtc() {
-        return Math.round(total * 1.20 * 100) / 100.0;
+        return Math.round(total * (1 + TAUX_TVA) * 100) / 100.0;
     }
 
     public static void main(String[] args) {
