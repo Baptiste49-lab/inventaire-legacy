@@ -91,3 +91,9 @@ Un seul commit, qui n'ajoute qu'un commentaire d'essai : rien à récupérer. Br
 **Doit l'emporter : `arrondi`.** C'est le choix du commanditaire (20 % avec l'arrondi). 20 % est le taux normal,
 alors que 5,5 % est un taux réduit (alimentation, livres) qui sous-facturerait le reste. Le commit « taux » ne donne
 aucune raison. L'arrondi corrige un défaut réel : `18.599999999999998` affiché au lieu de `18.6`.
+
+**16:42** — (Baptiste) `arrondi` et `nouvelle-tva` supprimées en local et sur GitHub après vérification :
+`git log main..origin/arrondi` et `git log main..origin/nouvelle-tva` ne renvoient rien, tout est dans `main` par la PR #15.
+
+**17:02** — (Baptiste) Relecture des jalons J1 à J3 : `AUDIT.md` citait les hash d'avant la purge du secret,
+introuvables dans le dépôt publié. Correspondance ajoutée dans l'audit (issue #16).
