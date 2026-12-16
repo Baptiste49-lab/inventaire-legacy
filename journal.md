@@ -37,6 +37,16 @@ ont changé de hash, sur toutes les branches. Le commit racine `91a49ec` est inc
 
 ## J2 — Organiser
 
+**14:00** — (Baptiste) Dépôt publié : `gh repo create --public --source .`, puis `git push --all origin` (4 branches).
+Malo ajouté en collaborateur (droit *write*), invitation acceptée.
+
+**14:01** — `main` protégée par le ruleset `protection-main` : Pull Request obligatoire avec 1 approbation,
+conversations résolues, suppression et force-push interdits, aucun contournement (même pour l'admin).
+Vérifié : un `git push origin main` direct est refusé (`GH013: Changes must be made through a pull request`).
+
+**14:02** — Milestone `v1.0.0`, labels `nettoyage`, `conflit`, `release`, `organisation`, board GitHub Projects
+« inventaire-legacy — v1.0.0 » à trois colonnes (À faire, En cours, Fait). Issues #1 à #5 créées, chacune avec un critère de fin.
+
 **14:05** — Étape 15, essai sur une copie jetable (`git clone --no-local inventaire-legacy essai`, jamais poussée) :
 
 ```
@@ -50,5 +60,12 @@ Le commit `fix 2` disparaît (il ne contenait que ces fichiers) et tous les comm
 Cette réécriture aurait été **sans danger au J1**, en même temps que la purge de `.env` et avant le `git push --all` de 14:00 :
 personne n'avait encore récupéré le dépôt. Depuis, le binôme a cloné : réécrire casserait nos clones et nos branches.
 
+**15:22** — Reprise après une interruption (ordinateur en veille) : issues #6 à #9 créées et ajoutées au board.
+
+**15:25** — PR #10 (modèle de Pull Request et `CODEOWNERS`, issue #3), approuvée par Malo à 15:30, fusionnée à 15:32.
+
 **15:36** — (Malo) Clone du dépôt publié. `target/` et `src/Panier.java.bak` retirés du suivi par `git rm --cached`,
 sans réécrire l'historique (issue #1).
+
+**15:47** — (Baptiste) `notes.txt` supprimé : « README » est fait (J1), « version 1.0 » est le milestone `v1.0.0`,
+« tests » devient l'issue #12, hors milestone (pas dans le périmètre de la 1.0.0).
