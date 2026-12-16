@@ -1,0 +1,21 @@
+# Secrets : jamais dans Git (voir .env.example)
+.env
+.env.*
+!.env.example
+
+# Sorties de compilation Java
+target/
+out/
+*.class
+
+# Fichiers de sauvegarde et d'éditeur
+*.bak
+*.tmp
+*~
+.idea/
+.vscode/
+*.iml
+
+# Système
+.DS_Store
+Thumbs.db

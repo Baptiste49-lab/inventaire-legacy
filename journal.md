@@ -13,5 +13,20 @@ Hash du premier commit (`git rev-list --max-parents=0 HEAD`) :
 Ce hash est propre à notre binôme : le commit racine contient `.depot` (identifiant de build aléatoire).
 Il ne contient pas `.env`, donc il ne change pas quand on réécrit l'historique pour retirer le secret.
 
-**11:26** — Premier tour du dépôt : 9 commits sur 4 branches (`main`, `test-marc`, `nouvelle-tva`, `arrondi`),
+**11:24** — Premier tour du dépôt : 9 commits sur 4 branches (`main`, `test-marc`, `nouvelle-tva`, `arrondi`),
 3 identités d'auteur pour 2 personnes, un `.env` commité, du binaire dans `target/`. Détail dans `AUDIT.md`.
+
+**11:25** — Secret retiré de tout l'historique, avant toute publication :
+
+```
+git log --all --oneline -- .env      # avant : 9566e4a fix
+git filter-repo --invert-paths --path .env --force
+git log --all --oneline -- .env      # après : rien
+```
+
+Le commit `fix` ne contenait que `.env` : devenu vide, `filter-repo` l'a supprimé. Tous les commits suivants
+ont changé de hash, sur toutes les branches. Le commit racine `91a49ec` est inchangé, comme prévu.
+
+**11:44** — `AUDIT.md` committé. Pause de midi.
+
+**13:21** — Reprise : `.gitignore` (ignore `.env`, `target/`, `*.bak`) et `.env.example` sans valeur.
