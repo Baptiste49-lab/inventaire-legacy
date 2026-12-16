@@ -69,3 +69,12 @@ sans réécrire l'historique (issue #1).
 
 **15:47** — (Baptiste) `notes.txt` supprimé : « README » est fait (J1), « version 1.0 » est le milestone `v1.0.0`,
 « tests » devient l'issue #12, hors milestone (pas dans le périmètre de la 1.0.0).
+
+**16:02** — (Malo) Branche morte `test-marc` vérifiée avant suppression :
+
+```
+git log --oneline main..origin/test-marc     # 2ad32f2 wip
+git diff main...origin/test-marc             # +// essai  (fin de src/Stock.java)
+```
+
+Un seul commit, qui n'ajoute qu'un commentaire d'essai : rien à récupérer. Branche à supprimer sur GitHub et en local.
