@@ -30,3 +30,7 @@ ont changé de hash, sur toutes les branches. Le commit racine `91a49ec` est inc
 **11:44** — `AUDIT.md` committé. Pause de midi.
 
 **13:21** — Reprise : `.gitignore` (ignore `.env`, `target/`, `*.bak`) et `.env.example` sans valeur.
+
+**13:49** — Fin du J1. `main` contient `AUDIT.md`, `README.md`, `CONTRIBUTING.md`, `LICENSE`, `.gitignore`, `.env.example`.
+`target/`, `src/Panier.java.bak` et `notes.txt` sont encore suivis : chantiers du J2, à traiter par issue et Pull Request.
+`javac src/*.java` compile, `git log --all -- .env` ne renvoie rien. En attente de validation avant de publier.
