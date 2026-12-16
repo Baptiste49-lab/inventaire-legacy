@@ -78,3 +78,16 @@ git diff main...origin/test-marc             # +// essai  (fin de src/Stock.java
 ```
 
 Un seul commit, qui n'ajoute qu'un commentaire d'essai : rien à récupérer. Branche à supprimer sur GitHub et en local.
+
+## J3 — Trancher un conflit
+
+**16:15** — (Baptiste) **Avant de fusionner.** Ce que je pense voir : `git diff main...origin/arrondi` et
+`git diff main...origin/nouvelle-tva` modifient tous les deux la ligne `return total * 1.20;` de `Panier.totalTtc()`,
+à partir du même commit (`816a27c`). Git ne peut pas choisir : conflit attendu sur cette ligne.
+
+- `nouvelle-tva` (Marc, `86f08d2` « taux ») : `return total * 1.055;`, soit une TVA à 5,5 % sur tout le panier.
+- `arrondi` (Léa, `9be6c19` « ça marche ??? ») : `return Math.round(total * 1.20 * 100) / 100.0;`, soit 20 % arrondi au centime.
+
+**Doit l'emporter : `arrondi`.** C'est le choix du commanditaire (20 % avec l'arrondi). 20 % est le taux normal,
+alors que 5,5 % est un taux réduit (alimentation, livres) qui sous-facturerait le reste. Le commit « taux » ne donne
+aucune raison. L'arrondi corrige un défaut réel : `18.599999999999998` affiché au lieu de `18.6`.
